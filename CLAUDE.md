@@ -110,9 +110,13 @@ Si salen `mitch`/`mona` es que ya está. Comprobar el correo con `dig +short MX 
 - Formulario de reserva en la web: servicio, día, hora, nombre, teléfono y email. Casilla de consentimiento RGPD.
 - Las citas se **guardan** en **Cloudflare D1** (base de datos gestionada, gratis). Ángel quiere guardarlas para ver cómo va el negocio.
 - Panel privado `/admin` protegido con **Cloudflare Access** (código por email), para ver, confirmar, cancelar y marcar citas, y ver estadísticas: citas por mes, por servicio y clientes que repiten.
-- Aviso por email a Paloma en cada cita nueva.
+- Aviso por email a Paloma en cada cita nueva. El correo provisional de la app (un Gmail) está en `privado.md`, que no se sube a git porque el repo es público.
 - **No pedir datos de salud** en el formulario (son categoría especial en el RGPD). Hará falta una página de privacidad.
 - Servicios: **entrenamiento personal presencial u online** (videollamada) y **masajes/quiromasaje presenciales**. Duraciones y horario reales aún por confirmar (las maquetas usan datos inventados).
+- **Tecnología elegida para el desarrollo real: Astro** (por flexibilidad y modularidad), con el adaptador `@astrojs/cloudflare` para publicar en el mismo Worker y usar D1.
+- **Estilo visual elegido** (aplicado en `maquetas/`), mezcla de dos referencias de Dribbble:
+  - https://dribbble.com/shots/27840409-AI-Fitness-Home-Workout-App-Design-Personal-Trainer-UI → fondo crema, losetas pastel, botón mostaza, etiquetas oliva, titulares grandes, iconos de línea, barra de navegación flotante.
+  - https://dribbble.com/shots/27583405-Productivity-Dashboard-Calendar-Mobile-App → calendario mensual en cuadrícula, lista de citas con la hora en píldora negra, cifras grandes con % y barra en degradado.
 - **Prioridad: que se vea muy bien en el móvil** (clientas y Paloma lo usarán desde el teléfono).
 - Antes de empezar hay que preguntar: lista de servicios, duración de cada uno, horario y si se reserva un hueco directo o se envía una solicitud que Paloma confirma.
 

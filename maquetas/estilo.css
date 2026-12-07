@@ -1,67 +1,106 @@
-/* Maquetas Paloma Ramos — colores sacados del logo */
+/* Maquetas Paloma Ramos — estilo inspirado en app de fitness: crema cálido, pastel, mostaza y oliva */
 :root {
-  --naranja: #bf5b34;
-  --naranja-claro: #f6e6df;
-  --morado: #853889;
-  --morado-claro: #f1e4f1;
-  --amarillo: #c9c424;
-  --azul: #3a7bc8;
-  --negro: #1d1d1b;
-  --gris: #6b6b6b;
-  --linea: #e7e2de;
-  --fondo: #faf8f6;
-  --blanco: #fff;
-  --radio: 14px;
+  --fondo: #efebe4;
+  --superficie: #f8f6f2;
+  --blanco: #ffffff;
+  --tinta: #1c1b19;
+  --gris: #8a857c;
+  --linea: #e4dfd6;
+  --mostaza: #f2c14e;
+  --mostaza-osc: #e5ae2b;
+  --oliva: #8c9a4b;
+  --oliva-claro: #e6ead2;
+  --melocoton: #f6dccb;
+  --lavanda: #e3daf5;
+  --salvia: #dfe2d0;
+  --cielo: #dbe7f3;
+  --naranja: #bf5b34;   /* del logo */
+  --morado: #853889;    /* del logo */
+  --radio: 26px;
+  --radio-s: 18px;
+  --sombra: 0 10px 30px rgba(60, 45, 20, .08);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--negro);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--tinta);
   background: var(--fondo);
   line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--naranja); }
-h1, h2, h3 { line-height: 1.2; margin: 0; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+
+/* Titular grande tipo "Your fitness journey starts here" */
+.titular { font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+.titular em { font-style: normal; color: var(--gris); font-weight: 700; }
 
 .aviso-maqueta {
-  background: var(--negro);
-  color: #fff;
-  font-size: .8rem;
-  text-align: center;
-  padding: .45rem 1rem;
+  background: var(--tinta); color: #fff; font-size: .75rem; text-align: center; padding: .4rem 1rem;
 }
 .aviso-maqueta a { color: #fff; }
 
+/* Iconos de línea */
+.i { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
+.i-s { width: 15px; height: 15px; }
+.i-l { width: 26px; height: 26px; }
+.circulo { width: 44px; height: 44px; border-radius: 50%; background: var(--blanco); display: inline-grid; place-items: center; flex: none; }
+
+/* Botones */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  border: 0; border-radius: 999px; cursor: pointer;
-  font: inherit; font-weight: 600;
-  padding: .8rem 1.4rem;
-  background: var(--naranja); color: #fff;
-  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font: inherit; font-weight: 700; font-size: 1rem;
+  padding: .95rem 1.5rem; min-height: 54px;
+  background: var(--mostaza); color: var(--tinta);
+  box-shadow: 0 8px 20px rgba(229, 174, 43, .35);
 }
-.btn:hover { filter: brightness(.95); }
-.btn-sec { background: var(--blanco); color: var(--negro); border: 1px solid var(--linea); }
-.btn-peq { padding: .4rem .8rem; font-size: .85rem; }
+.btn:hover { background: var(--mostaza-osc); }
+.btn:disabled { background: #e6e0d5; color: #aaa397; box-shadow: none; cursor: not-allowed; }
+.btn-sec { background: var(--blanco); box-shadow: none; border: 1px solid var(--linea); }
+.btn-sec:hover { background: var(--superficie); }
+.btn-negro { background: var(--tinta); color: #fff; box-shadow: none; }
+.btn-peq { min-height: 42px; padding: .55rem 1rem; font-size: .88rem; }
 
-.tarjeta {
-  background: var(--blanco);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  padding: 1.25rem;
-}
+/* Tarjetas */
+.tarjeta { background: var(--superficie); border-radius: var(--radio); padding: 1.15rem; }
+.tarjeta-blanca { background: var(--blanco); border-radius: var(--radio); padding: 1.15rem; box-shadow: var(--sombra); }
 
-.etiqueta {
-  display: inline-block;
-  font-size: .75rem; font-weight: 600;
-  padding: .2rem .6rem;
-  border-radius: 999px;
-  white-space: nowrap;
+/* Etiquetas tipo "Beginner" */
+.pill { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .28rem .65rem; white-space: nowrap; }
+.pill-oliva { background: var(--oliva); color: #fff; }
+.pill-claro { background: var(--oliva-claro); color: #56602a; }
+.pill-mostaza { background: #fbe6b0; color: #7a5a00; }
+.pill-gris { background: #ece7de; color: var(--gris); }
+.pill-azul { background: var(--cielo); color: #2c5a8a; }
+.pill-rojo { background: #f3dcd5; color: #9a3b22; }
+
+/* Metadatos con icono (reloj · 60 min) */
+.meta { display: flex; gap: .85rem; flex-wrap: wrap; color: var(--gris); font-size: .8rem; }
+.meta span { display: inline-flex; align-items: center; gap: .3rem; }
+
+/* "Foto" de relleno */
+.foto {
+  border-radius: var(--radio-s); background: linear-gradient(155deg, #d8c6b4, #a88f78);
+  position: relative; overflow: hidden; display: grid; place-items: center; color: rgba(255,255,255,.55);
 }
-.e-pendiente  { background: #fff4cc; color: #7a6200; }
-.e-confirmada { background: #dff3e4; color: #1d6b34; }
-.e-hecha      { background: #e6eefb; color: #1f4f91; }
-.e-cancelada  { background: #f3e1e1; color: #8a2b2b; }
+.foto.masaje { background: linear-gradient(155deg, #d9cdec, #9f8bbf); }
+.foto.online { background: linear-gradient(155deg, #cfdcea, #8fa8c4); }
+.foto .i-foto { width: 38%; height: 38%; max-width: 120px; }
+.foto small { position: absolute; left: .8rem; bottom: .6rem; font-size: .68rem; color: rgba(255,255,255,.85); }
+
+/* Barra de navegación flotante */
+.nav-flotante {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10;
+  display: flex; gap: .35rem; padding: .4rem; background: var(--blanco); border-radius: 999px; box-shadow: 0 12px 30px rgba(40, 30, 10, .16);
+}
+.nav-flotante button {
+  width: 52px; height: 52px; border-radius: 50%; border: 0; background: transparent; color: var(--tinta);
+  display: grid; place-items: center; cursor: pointer; position: relative;
+}
+.nav-flotante button.activa { background: var(--mostaza); }
+.nav-flotante .badge { position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--naranja); color: #fff; font-size: .65rem; font-weight: 800; display: grid; place-items: center; padding: 0 4px; }
