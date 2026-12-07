@@ -3,66 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efebe4">
   <title>Maquetas · Sistema de citas · Paloma Ramos</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilo.css">
   <style>
-    main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
-    header { text-align: center; margin-bottom: 2rem; }
-    header img { width: min(240px, 65vw); height: auto; }
-    header h1 { font-size: 1.5rem; margin-top: 1rem; }
-    header p { color: var(--gris); margin: .4rem 0 0; }
-    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .opcion { text-decoration: none; color: inherit; display: block; transition: border-color .15s; }
-    .opcion:hover { border-color: var(--naranja); }
-    .opcion .icono { font-size: 2rem; }
-    .opcion h2 { font-size: 1.1rem; margin: .5rem 0 .3rem; }
-    .opcion p { color: var(--gris); margin: 0 0 .8rem; font-size: .92rem; }
-    .opcion .quien { font-size: .8rem; font-weight: 600; color: var(--naranja); text-transform: uppercase; letter-spacing: .05em; }
-    .flujo { margin-top: 2rem; }
-    .flujo h2 { font-size: 1rem; margin-bottom: .75rem; }
-    .flujo ol { margin: 0; padding-left: 1.2rem; }
-    .flujo li { margin-bottom: .4rem; }
-    @media (max-width: 600px) { .opciones { grid-template-columns: 1fr; } }
+    .app { max-width: 480px; margin: 0 auto; padding: 1rem 1.1rem 2.5rem; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
+    .top img { height: 30px; width: auto; }
+    .top .pill { font-size: .7rem; }
+    .intro { color: var(--gris); margin: .8rem 0 0; font-size: .95rem; }
+
+    .seccion { display: flex; justify-content: space-between; align-items: baseline; margin: 1.8rem 0 .75rem; }
+    .seccion h2 { font-size: 1.15rem; font-weight: 800; }
+    .seccion span { color: var(--gris); font-size: .8rem; }
+
+    /* Tarjetas grandes de cada maqueta */
+    .pantallas { display: grid; gap: .8rem; }
+    .pantalla { display: block; text-decoration: none; color: inherit; background: var(--superficie); border-radius: var(--radio); padding: .5rem .5rem 1rem;
+                transition: transform .15s, background .15s; }
+    .pantalla:hover { background: var(--blanco); transform: translateY(-2px); }
+    .pantalla .foto { height: 150px; }
+    .pantalla .foto .chip { position: absolute; top: .7rem; left: .7rem; background: rgba(255,255,255,.9); color: var(--tinta);
+                            font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .3rem .65rem; display: inline-flex; align-items: center; gap: .3rem; }
+    .pantalla .cuerpo { display: flex; align-items: center; gap: .8rem; padding: .85rem .5rem 0; }
+    .pantalla .cuerpo .txt { flex: 1; min-width: 0; }
+    .pantalla h3 { font-size: 1.15rem; font-weight: 800; }
+    .pantalla p { margin: .25rem 0 0; color: var(--gris); font-size: .85rem; }
+    .pantalla .ir { width: 48px; height: 48px; border-radius: 50%; background: var(--mostaza); display: grid; place-items: center; flex: none;
+                    box-shadow: 0 8px 18px rgba(229, 174, 43, .35); }
+    .pantalla .meta { padding: .6rem .5rem 0; }
+
+    /* Losetas: lo que incluye */
+    .losetas { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+    .loseta { border-radius: 22px; padding: .85rem .85rem 1rem; }
+    .loseta .circulo { width: 40px; height: 40px; margin-bottom: 1rem; }
+    .loseta b { display: block; font-size: .95rem; letter-spacing: -.01em; }
+    .loseta span { font-size: .76rem; color: #6d675d; }
+
+    /* Pasos: cómo funcionaría */
+    .pasos { display: grid; gap: .5rem; counter-reset: paso; }
+    .paso { display: flex; gap: .8rem; align-items: center; background: var(--blanco); border-radius: 20px; padding: .75rem .85rem;
+            box-shadow: 0 4px 14px rgba(60,45,20,.05); font-size: .9rem; }
+    .paso .n { width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center;
+               font-weight: 800; font-size: .85rem; flex: none; }
+    .paso .n.amarillo { background: var(--mostaza); color: var(--tinta); }
+    .paso small { display: block; color: var(--gris); font-size: .78rem; margin-top: .1rem; }
+
+    .pie { margin-top: 1.8rem; text-align: center; color: var(--gris); font-size: .78rem; }
+    .pie a { color: var(--tinta); font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="aviso-maqueta">MAQUETAS de ejemplo · todavía no funcionan de verdad · datos inventados</div>
-  <main>
-    <header>
-      <img src="../logo/logo-entero.svg" alt="Paloma Ramos">
-      <h1>Sistema de citas · maquetas</h1>
-      <p>Así se vería. Ábrelo en el móvil: está pensado para usarse ahí. Horarios y clientas inventados.</p>
-    </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-movil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+      <symbol id="i-hoja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-1.8-8-5.8-8-11 4.2 0 7 2.2 8 5.2 1-3 3.8-5.2 8-5.2 0 5.2-3 9.2-8 11z"/><path d="M12 21V12"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></symbol>
+      <symbol id="i-graf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    </defs>
+  </svg>
 
-    <div class="opciones">
-      <a class="tarjeta opcion" href="reserva.html">
-        <div class="quien">Lo que ve la clienta</div>
-        <div class="icono">📅</div>
-        <h2>Pedir cita</h2>
-        <p>En palomaramos.es: elige entrenamiento (presencial u online) o masaje, día, hora y deja sus datos.</p>
-        <span class="btn btn-peq">Ver maqueta</span>
+  <div class="aviso-maqueta">MAQUETAS · datos inventados</div>
+
+  <div class="app">
+    <div class="top">
+      <img src="../logo/logo-reducido.svg" alt="Paloma Ramos">
+      <span class="pill pill-oliva">Maqueta</span>
+    </div>
+
+    <h1 class="titular">Sistema de citas <em>de Paloma</em></h1>
+    <p class="intro">Así se vería. Ábrelo en el móvil, que es donde se va a usar. Horarios y clientas son inventados.</p>
+
+    <div class="seccion"><h2>Las pantallas</h2><span>2 maquetas</span></div>
+    <div class="pantallas">
+      <a class="pantalla" href="reserva.html">
+        <div class="foto"><svg class="i-foto"><use href="#i-cal"/></svg><span class="chip"><svg class="i i-s"><use href="#i-user"/></svg>Lo que ve la clienta</span></div>
+        <div class="cuerpo">
+          <div class="txt"><h3>Pedir cita</h3><p>Elige entreno o masaje, día y hora en el calendario, y deja sus datos.</p></div>
+          <span class="ir"><svg class="i"><use href="#i-flecha"/></svg></span>
+        </div>
+        <div class="meta"><span><svg class="i i-s"><use href="#i-movil"/></svg>Pensada para móvil</span><span><svg class="i i-s"><use href="#i-dumbbell"/></svg>3 pasos</span></div>
       </a>
-      <a class="tarjeta opcion" href="panel.html">
-        <div class="quien">Lo que ve Paloma</div>
-        <div class="icono">📒</div>
-        <h2>Su panel privado</h2>
-        <p>Citas de hoy y de la semana, solicitudes por confirmar y “Cómo vas” con los números.</p>
-        <span class="btn btn-peq">Ver maqueta</span>
+      <a class="pantalla" href="panel.html">
+        <div class="foto masaje"><svg class="i-foto"><use href="#i-graf"/></svg><span class="chip"><svg class="i i-s"><use href="#i-candado"/></svg>Solo Paloma</span></div>
+        <div class="cuerpo">
+          <div class="txt"><h3>Su panel</h3><p>Citas de hoy, calendario del mes, solicitudes nuevas y cómo va el negocio.</p></div>
+          <span class="ir"><svg class="i"><use href="#i-flecha"/></svg></span>
+        </div>
+        <div class="meta"><span><svg class="i i-s"><use href="#i-cal"/></svg>Hoy · Calendario</span><span><svg class="i i-s"><use href="#i-graf"/></svg>Cómo vas</span></div>
       </a>
     </div>
 
-    <section class="tarjeta flujo">
-      <h2>Cómo funcionaría</h2>
-      <ol>
-        <li>La clienta pide cita en la web y la cita queda apuntada en el “cuaderno” (D1 de Cloudflare).</li>
-        <li>A Paloma le llega un email: “Nueva solicitud de Marta, martes 11:00”.</li>
-        <li>Paloma entra en su panel (solo ella, con un código por email) y la confirma.</li>
-        <li>A la clienta le llega un email de confirmación (si es online, con el enlace de la videollamada).</li>
-        <li>Después de la sesión, Paloma la marca como hecha y la cita cuenta en “Cómo vas”.</li>
-      </ol>
-    </section>
-  </main>
+    <div class="seccion"><h2>Qué ofrece Paloma</h2></div>
+    <div class="losetas">
+      <div class="loseta" style="background:var(--melocoton)"><span class="circulo"><svg class="i"><use href="#i-dumbbell"/></svg></span><b>Entreno presencial</b><span>En sala o a domicilio</span></div>
+      <div class="loseta" style="background:var(--cielo)"><span class="circulo"><svg class="i"><use href="#i-video"/></svg></span><b>Entreno online</b><span>Por videollamada</span></div>
+      <div class="loseta" style="background:var(--lavanda)"><span class="circulo"><svg class="i"><use href="#i-hoja"/></svg></span><b>Masajes</b><span>Quiromasaje presencial</span></div>
+      <div class="loseta" style="background:var(--salvia)"><span class="circulo"><svg class="i"><use href="#i-graf"/></svg></span><b>Cómo vas</b><span>Citas y clientas del mes</span></div>
+    </div>
+
+    <div class="seccion"><h2>Cómo funcionaría</h2><span>5 pasos</span></div>
+    <div class="pasos">
+      <div class="paso"><span class="n amarillo">1</span><div>La clienta pide cita en la web<small>Queda apuntada en la libreta de citas (D1 de Cloudflare)</small></div></div>
+      <div class="paso"><span class="n">2</span><div>A Paloma le llega un aviso<small>Email: “Nueva solicitud de Marta, miércoles 11:00”</small></div></div>
+      <div class="paso"><span class="n">3</span><div>Paloma la confirma en su panel<small>Solo ella entra, con un código que le llega por email</small></div></div>
+      <div class="paso"><span class="n">4</span><div>La clienta recibe la confirmación<small>Si es online, con el enlace de la videollamada</small></div></div>
+      <div class="paso"><span class="n">5</span><div>Tras la sesión, la marca como hecha<small>Y la cita cuenta en “Cómo vas”</small></div></div>
+    </div>
+
+    <p class="pie">Estilo inspirado en dos diseños de referencia de Dribbble · <a href="../">volver a la web</a></p>
+  </div>
 </body>
 </html>
