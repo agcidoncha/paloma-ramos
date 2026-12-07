@@ -50,6 +50,17 @@ Para publicar un cambio:
 git add -A && git commit -m "mensaje" && git push
 ```
 
+### Quitar las maquetas de la web
+
+Están publicadas temporalmente en https://paloma-ramos.angel-787.workers.dev/maquetas/ (con `noindex`; no salen en Google).
+Para quitarlas **sin borrar los archivos**, añadir una línea `maquetas` a `.assetsignore` y subir:
+
+```bash
+echo maquetas >> .assetsignore && git commit -am "Quitar maquetas de la web" && git push
+```
+
+Para borrarlas del todo: `git rm -r maquetas && git commit -m "Borrar maquetas" && git push`.
+
 ---
 
 ## 3. El dominio palomaramos.es
