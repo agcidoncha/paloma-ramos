@@ -1,0 +1,109 @@
+# Paloma Ramos · web (palomaramos.es)
+
+Web de **Paloma Ramos — Entrenamientos personales y quiromasaje**.
+Ahora mismo es una página provisional con solo el logo. Más adelante se quiere un sistema de citas (ver "Próximos pasos").
+
+Este documento resume todo lo hecho para poder seguir desde otra cuenta de Claude o desde cero.
+Última actualización: 2026-12-07.
+
+---
+
+## 1. Qué hay en esta carpeta
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | La página. Solo muestra `logo/logo-entero.svg` centrado sobre fondo blanco. |
+| `logo/logo-entero.svg` | Logo completo (zapatilla + "PALOMA RAMOS" + "Entrenamientos personales y quiromasaje"). Es el que se usa. |
+| `logo/logo-reducido.svg` | Solo el texto del logo, sin la zapatilla. Disponible para cabeceras, etc. |
+| `favicon.svg` | Icono de la pestaña (zapatilla en blanco y negro, sacado de la web antigua). |
+| `robots.txt` | Permite indexar todo. |
+| `wrangler.jsonc` | Configuración de Cloudflare: publica la carpeta como web estática con el nombre `paloma-ramos`. |
+| `.assetsignore` | Archivos que **no** se publican en la web (`.git`, `README.md`, `CLAUDE.md`, `wrangler.jsonc`…). |
+| `.claude/launch.json` | Servidor local para previsualizar (no se sube a git). |
+
+Ver en local:
+
+```bash
+python3 -m http.server 5198
+```
+
+y abrir http://localhost:5198/
+
+Colores del logo: naranja `#bf5b34`, morado `#853889`, amarillo `#c9c424`, negro.
+
+---
+
+## 2. Dónde está publicado
+
+- **Repositorio GitHub:** https://github.com/agcidoncha/paloma-ramos (público, rama `main`).
+  Se creó como `palomaramos-landing` y se renombró a `paloma-ramos`.
+- **Cloudflare (Workers & Pages):** proyecto/Worker `paloma-ramos`, conectado al repo.
+  - Build command: vacío. Deploy command: `npx wrangler deploy`.
+  - **Cada `git push` a `main` publica automáticamente** (tarda ~45 s).
+  - Dirección de Cloudflare: https://paloma-ramos.angel-787.workers.dev
+- **Misma cuenta de Cloudflare** que Sonakay (`sonakay.app`), y mismos servidores de nombres.
+
+Para publicar un cambio:
+
+```bash
+git add -A && git commit -m "mensaje" && git push
+```
+
+---
+
+## 3. El dominio palomaramos.es
+
+- **Registrador:** OVH (misma cuenta que `sonakay.app` y `sonakay.es`). Caduca el 6 dic 2027, renovación anual.
+- **DNSSEC:** desactivado (no hay que tocar nada).
+- **Correo:** MX de OVH (`mx1`, `mx2`, `mx3.mail.ovh.net`) + SPF `v=spf1 include:mx.ovh.com -all`.
+  En OVH (MX Plan) hay **0 cuentas de correo y 0 redirecciones**: el correo no se usa, pero los MX se mantienen.
+- **Web antigua:** WordPress en el hosting de OVH (IP `213.186.33.5`). Backup de 2021 en
+  `/Volumes/HD2/HD2/documentacion trabajos/Paloma Ramos/` (de ahí salió el favicon).
+
+### Pasos de la conexión con Cloudflare
+
+| # | Paso | Estado |
+|---|---|---|
+| 1 | Crear el Worker `paloma-ramos` conectado al repo | ✅ Hecho |
+| 2 | Añadir `palomaramos.es` a Cloudflare (plan Free), con los registros copiados de OVH | ✅ Hecho. MX y SPF copiados y comprobados. |
+| 3 | En OVH → Dominios → palomaramos.es → **Servidores DNS** → "Utilizar mis propios DNS": `mitch.ns.cloudflare.com` y `mona.ns.cloudflare.com` | ✅ Aplicado el 2026-12-07 hacia las 14:00. OVH lo aceptó ("en proceso de activación"). A las 14:12 el registro `.es` todavía mostraba `dns17`/`ns17.ovh.net`: falta que nic.es lo propague (de minutos a unas horas). |
+| 4 | Cuando Cloudflare marque el dominio como **Active**: borrar en Cloudflare → DNS los 2 registros **A** (`palomaramos.es` y `www` → `213.186.33.5`) y el **CNAME `ftp`**. **No tocar** los MX ni los TXT. | ⏳ Pendiente |
+| 5 | Workers & Pages → `paloma-ramos` → Settings → **Domains & Routes** → Add → Custom domain: `palomaramos.es` y `www.palomaramos.es` | ⏳ Pendiente |
+| 6 | Comprobar que https://palomaramos.es y https://www.palomaramos.es muestran el logo con candado y que los MX siguen ahí | ⏳ Pendiente |
+
+Comprobar si el cambio de servidores ya está en el registro `.es`:
+
+```bash
+dig +norec NS palomaramos.es @a.nic.es
+```
+
+Si salen `mitch`/`mona` es que ya está. Comprobar el correo con `dig +short MX palomaramos.es`.
+
+**Aviso de la experiencia con Sonakay:** OVH a veces muestra un **error al cambiar los servidores aunque el cambio sí se aplica**. Antes de repetirlo, comprobar con `dig`.
+
+---
+
+## 4. Cómo se ha trabajado
+
+- La persona es **Ángel** (cuenta de GitHub `agcidoncha`). Se le habla en español, paso a paso y con lenguaje sencillo.
+- La extensión **Claude in Chrome no conectaba**, así que Cloudflare y OVH se hicieron **guiando a Ángel con capturas** en su Chrome, donde tiene la sesión iniciada. Claude comprueba desde la terminal con `dig` y `curl`.
+- Cualquier cambio en OVH o en el DNS de Cloudflare se confirma con Ángel antes de hacerlo.
+
+---
+
+## 5. Próximos pasos (ideas acordadas)
+
+**Sistema de citas**, todo en el plan gratuito de Cloudflare:
+
+- Formulario de reserva en la web: servicio, día, hora, nombre, teléfono y email. Casilla de consentimiento RGPD.
+- Las citas se **guardan** en **Cloudflare D1** (base de datos gestionada, gratis). Ángel quiere guardarlas para ver cómo va el negocio.
+- Panel privado `/admin` protegido con **Cloudflare Access** (código por email), para ver, confirmar, cancelar y marcar citas, y ver estadísticas: citas por mes, por servicio y clientes que repiten.
+- Aviso por email a Paloma en cada cita nueva.
+- **No pedir datos de salud** en el formulario (son categoría especial en el RGPD). Hará falta una página de privacidad.
+- Antes de empezar hay que preguntar: lista de servicios, duración de cada uno, horario y si se reserva un hueco directo o se envía una solicitud que Paloma confirma.
+
+---
+
+## 6. Proyecto hermano de referencia
+
+`/Volumes/Macintosh HD2/Desarrollo AI/Sonakay Landing` (`sonakay.app`): el mismo montaje con Cloudflare y OVH, hecho antes. Su README explica el proceso.
