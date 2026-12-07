@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquetas · Sistema de citas · Paloma Ramos</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header img { width: min(240px, 65vw); height: auto; }
+    header h1 { font-size: 1.5rem; margin-top: 1rem; }
+    header p { color: var(--gris); margin: .4rem 0 0; }
+    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .opcion { text-decoration: none; color: inherit; display: block; transition: border-color .15s; }
+    .opcion:hover { border-color: var(--naranja); }
+    .opcion .icono { font-size: 2rem; }
+    .opcion h2 { font-size: 1.1rem; margin: .5rem 0 .3rem; }
+    .opcion p { color: var(--gris); margin: 0 0 .8rem; font-size: .92rem; }
+    .opcion .quien { font-size: .8rem; font-weight: 600; color: var(--naranja); text-transform: uppercase; letter-spacing: .05em; }
+    .flujo { margin-top: 2rem; }
+    .flujo h2 { font-size: 1rem; margin-bottom: .75rem; }
+    .flujo ol { margin: 0; padding-left: 1.2rem; }
+    .flujo li { margin-bottom: .4rem; }
+    @media (max-width: 600px) { .opciones { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="aviso-maqueta">MAQUETAS de ejemplo · todavía no funcionan de verdad · datos inventados</div>
+  <main>
+    <header>
+      <img src="../logo/logo-entero.svg" alt="Paloma Ramos">
+      <h1>Sistema de citas · maquetas</h1>
+      <p>Así se vería. Los servicios, horarios y clientas son inventados.</p>
+    </header>
+
+    <div class="opciones">
+      <a class="tarjeta opcion" href="reserva.html">
+        <div class="quien">Lo que ve la clienta</div>
+        <div class="icono">📅</div>
+        <h2>Pedir cita</h2>
+        <p>En palomaramos.es: elige servicio, día y hora libre, y deja sus datos.</p>
+        <span class="btn btn-peq">Ver maqueta</span>
+      </a>
+      <a class="tarjeta opcion" href="panel.html">
+        <div class="quien">Lo que ve Paloma</div>
+        <div class="icono">📒</div>
+        <h2>Su panel privado</h2>
+        <p>Citas de hoy y de la semana, solicitudes por confirmar y “Cómo vas” con los números.</p>
+        <span class="btn btn-peq">Ver maqueta</span>
+      </a>
+    </div>
+
+    <section class="tarjeta flujo">
+      <h2>Cómo funcionaría</h2>
+      <ol>
+        <li>La clienta pide cita en la web y la cita queda apuntada en el “cuaderno” (D1 de Cloudflare).</li>
+        <li>A Paloma le llega un email: “Nueva solicitud de Marta, martes 11:00”.</li>
+        <li>Paloma entra en su panel (solo ella, con un código por email) y la confirma.</li>
+        <li>A la clienta le llega un email de confirmación.</li>
+        <li>Después de la sesión, Paloma la marca como hecha y la cita cuenta en “Cómo vas”.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

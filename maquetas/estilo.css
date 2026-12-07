@@ -1,0 +1,67 @@
+/* Maquetas Paloma Ramos — colores sacados del logo */
+:root {
+  --naranja: #bf5b34;
+  --naranja-claro: #f6e6df;
+  --morado: #853889;
+  --morado-claro: #f1e4f1;
+  --amarillo: #c9c424;
+  --azul: #3a7bc8;
+  --negro: #1d1d1b;
+  --gris: #6b6b6b;
+  --linea: #e7e2de;
+  --fondo: #faf8f6;
+  --blanco: #fff;
+  --radio: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--negro);
+  background: var(--fondo);
+  line-height: 1.45;
+}
+a { color: var(--naranja); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+
+.aviso-maqueta {
+  background: var(--negro);
+  color: #fff;
+  font-size: .8rem;
+  text-align: center;
+  padding: .45rem 1rem;
+}
+.aviso-maqueta a { color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 600;
+  padding: .8rem 1.4rem;
+  background: var(--naranja); color: #fff;
+  text-decoration: none;
+}
+.btn:hover { filter: brightness(.95); }
+.btn-sec { background: var(--blanco); color: var(--negro); border: 1px solid var(--linea); }
+.btn-peq { padding: .4rem .8rem; font-size: .85rem; }
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: .75rem; font-weight: 600;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.e-pendiente  { background: #fff4cc; color: #7a6200; }
+.e-confirmada { background: #dff3e4; color: #1d6b34; }
+.e-hecha      { background: #e6eefb; color: #1f4f91; }
+.e-cancelada  { background: #f3e1e1; color: #8a2b2b; }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maqueta · Pedir cita · Paloma Ramos</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .cabecera { display: flex; justify-content: center; padding: 1.5rem 1rem .5rem; }
+    .cabecera img { width: min(260px, 70vw); height: auto; }
+    main { max-width: 620px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    .intro { text-align: center; margin: .5rem 0 1.5rem; }
+    .intro h1 { font-size: 1.6rem; }
+    .intro p { color: var(--gris); margin: .4rem 0 0; }
+
+    .paso { margin-bottom: 1.25rem; }
+    .paso h2 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+    .num { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--naranja); color: #fff;
+           display: inline-grid; place-items: center; font-size: .85rem; }
+
+    .servicios { display: grid; gap: .6rem; }
+    .servicio { display: flex; gap: .8rem; align-items: center; padding: .9rem 1rem;
+                border: 2px solid var(--linea); border-radius: 12px; cursor: pointer; background: #fff; }
+    .servicio input { accent-color: var(--naranja); width: 1.1rem; height: 1.1rem; }
+    .servicio .nombre { font-weight: 600; }
+    .servicio .detalle { color: var(--gris); font-size: .85rem; }
+    .servicio:has(input:checked) { border-color: var(--naranja); background: var(--naranja-claro); }
+
+    .dias { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+    .dia { text-align: center; padding: .55rem .2rem; border: 2px solid var(--linea); border-radius: 10px;
+           background: #fff; cursor: pointer; font: inherit; }
+    .dia small { display: block; color: var(--gris); font-size: .72rem; text-transform: uppercase; }
+    .dia b { font-size: 1.15rem; }
+    .dia.sel { border-color: var(--naranja); background: var(--naranja-claro); }
+    .dia.lleno { opacity: .4; cursor: not-allowed; }
+
+    .horas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .8rem; }
+    .hora { padding: .55rem 0; border: 2px solid var(--linea); border-radius: 10px; background: #fff;
+            font: inherit; cursor: pointer; }
+    .hora.sel { border-color: var(--naranja); background: var(--naranja); color: #fff; font-weight: 600; }
+    .hora:disabled { text-decoration: line-through; color: #b5b5b5; cursor: not-allowed; }
+    .leyenda { font-size: .8rem; color: var(--gris); margin-top: .5rem; }
+
+    label.campo { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .75rem; }
+    label.campo input, label.campo textarea {
+      display: block; width: 100%; margin-top: .3rem; padding: .7rem .8rem; font: inherit;
+      border: 1px solid var(--linea); border-radius: 10px; background: #fff; }
+    label.campo textarea { min-height: 70px; resize: vertical; }
+    .fila { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .nota { font-size: .78rem; color: var(--gris); font-weight: 400; }
+
+    .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; margin: .5rem 0 1.25rem; }
+    .consent input { margin-top: .2rem; accent-color: var(--naranja); }
+
+    .resumen { background: var(--negro); color: #fff; border-radius: var(--radio); padding: 1rem 1.25rem;
+               display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .resumen small { color: #cfcfcf; display: block; }
+
+    .ok { display: none; text-align: center; padding: 2rem 1rem; }
+    .ok .check { width: 64px; height: 64px; border-radius: 50%; background: #dff3e4; color: #1d6b34;
+                 display: grid; place-items: center; font-size: 2rem; margin: 0 auto 1rem; }
+    body.enviado form { display: none; }
+    body.enviado .ok { display: block; }
+
+    @media (max-width: 480px) {
+      .fila { grid-template-columns: 1fr; }
+      .horas { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-maqueta">MAQUETA de ejemplo · datos inventados · <a href="index.html">volver a las maquetas</a></div>
+
+  <header class="cabecera">
+    <img src="../logo/logo-entero.svg" alt="Paloma Ramos · Entrenamientos personales y quiromasaje">
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Pide tu cita</h1>
+      <p>Elige servicio, día y hora. Paloma te confirma por WhatsApp o email.</p>
+    </div>
+
+    <form onsubmit="event.preventDefault(); document.body.classList.add('enviado'); window.scrollTo(0,0);">
+      <section class="paso tarjeta">
+        <h2><span class="num">1</span> ¿Qué necesitas?</h2>
+        <div class="servicios">
+          <label class="servicio">
+            <input type="radio" name="servicio" checked>
+            <div><div class="nombre">Entrenamiento personal</div><div class="detalle">60 min · en sala o a domicilio</div></div>
+          </label>
+          <label class="servicio">
+            <input type="radio" name="servicio">
+            <div><div class="nombre">Quiromasaje</div><div class="detalle">45 min · descontracturante o relajante</div></div>
+          </label>
+          <label class="servicio">
+            <input type="radio" name="servicio">
+            <div><div class="nombre">Primera valoración</div><div class="detalle">30 min · para conocernos y ver objetivos</div></div>
+          </label>
+        </div>
+      </section>
+
+      <section class="paso tarjeta">
+        <h2><span class="num">2</span> Día y hora</h2>
+        <div class="dias">
+          <button type="button" class="dia"><small>Lun</small><b>8</b></button>
+          <button type="button" class="dia sel"><small>Mar</small><b>9</b></button>
+          <button type="button" class="dia"><small>Mié</small><b>10</b></button>
+          <button type="button" class="dia lleno" disabled><small>Jue</small><b>11</b></button>
+          <button type="button" class="dia"><small>Vie</small><b>12</b></button>
+        </div>
+        <div class="horas">
+          <button type="button" class="hora" disabled>09:00</button>
+          <button type="button" class="hora">10:00</button>
+          <button type="button" class="hora sel">11:00</button>
+          <button type="button" class="hora" disabled>12:00</button>
+          <button type="button" class="hora">17:00</button>
+          <button type="button" class="hora">18:00</button>
+          <button type="button" class="hora" disabled>19:00</button>
+          <button type="button" class="hora">20:00</button>
+        </div>
+        <p class="leyenda">Las horas tachadas ya están cogidas. El jueves está completo.</p>
+      </section>
+
+      <section class="paso tarjeta">
+        <h2><span class="num">3</span> Tus datos</h2>
+        <div class="fila">
+          <label class="campo">Nombre <input value="Marta López" required></label>
+          <label class="campo">Teléfono <input type="tel" value="600 123 456" required></label>
+        </div>
+        <label class="campo">Email <input type="email" value="marta@ejemplo.com"></label>
+        <label class="campo">Comentario <span class="nota">(opcional, sin datos de salud)</span>
+          <textarea placeholder="Por ejemplo: prefiero a domicilio"></textarea>
+        </label>
+        <label class="consent">
+          <input type="checkbox" required checked>
+          <span>Acepto que Paloma Ramos guarde mis datos para gestionar la cita. <a href="#">Política de privacidad</a></span>
+        </label>
+        <div class="resumen">
+          <div><small>Tu cita</small><b>Entrenamiento personal · mar 9 dic · 11:00</b></div>
+          <button class="btn" type="submit">Pedir cita</button>
+        </div>
+      </section>
+    </form>
+
+    <div class="ok tarjeta">
+      <div class="check">✓</div>
+      <h2>¡Solicitud enviada!</h2>
+      <p>Entrenamiento personal · martes 9 de diciembre · 11:00</p>
+      <p style="color:var(--gris)">Paloma te confirmará la cita muy pronto. Te hemos enviado un email con los detalles.</p>
+      <p><a href="reserva.html">Volver</a></p>
+    </div>
+  </main>
+
+  <script>
+    // Solo para la maqueta: marcar día y hora al pulsar
+    document.querySelectorAll('.dias, .horas').forEach(grupo => {
+      grupo.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b || b.disabled) return;
+        grupo.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+        b.classList.add('sel');
+      });
+    });
+  </script>
+</body>
+</html>

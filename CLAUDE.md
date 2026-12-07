@@ -19,6 +19,7 @@ Este documento resume todo lo hecho para poder seguir desde otra cuenta de Claud
 | `robots.txt` | Permite indexar todo. |
 | `wrangler.jsonc` | Configuración de Cloudflare: publica la carpeta como web estática con el nombre `paloma-ramos`. |
 | `.assetsignore` | Archivos que **no** se publican en la web (`.git`, `README.md`, `CLAUDE.md`, `wrangler.jsonc`…). |
+| `maquetas/` | Maquetas del sistema de citas (no se publican): `index.html`, `reserva.html` (lo que ve la clienta), `panel.html` (panel de Paloma: Hoy, Semana, Por confirmar, Cómo vas). Datos inventados. |
 | `.claude/launch.json` | Servidor local para previsualizar (no se sube a git). |
 
 Ver en local:
