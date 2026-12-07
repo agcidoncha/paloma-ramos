@@ -1,7 +1,7 @@
 # Paloma Ramos · web (palomaramos.es)
 
 Web de **Paloma Ramos — Entrenamientos personales y quiromasaje**.
-Ahora mismo es una página provisional con solo el logo. Más adelante se quiere un sistema de citas (ver "Próximos pasos").
+Ahora mismo es una página provisional con solo el logo, **ya publicada en https://palomaramos.es** (y www). Más adelante se quiere un sistema de citas (ver "Próximos pasos").
 
 Este documento resume todo lo hecho para poder seguir desde otra cuenta de Claude o desde cero.
 Última actualización: 2026-12-07.
@@ -41,6 +41,7 @@ Colores del logo: naranja `#bf5b34`, morado `#853889`, amarillo `#c9c424`, negro
 - **Cloudflare (Workers & Pages):** proyecto/Worker `paloma-ramos`, conectado al repo.
   - Build command: vacío. Deploy command: `npx wrangler deploy`.
   - **Cada `git push` a `main` publica automáticamente** (tarda ~45 s).
+  - Dominio: **https://palomaramos.es** y **https://www.palomaramos.es** (custom domains del Worker, activos desde el 07/12/2026).
   - Dirección de Cloudflare: https://paloma-ramos.angel-787.workers.dev
 - **Misma cuenta de Cloudflare** que Sonakay (`sonakay.app`), y mismos servidores de nombres.
 
@@ -52,7 +53,7 @@ git add -A && git commit -m "mensaje" && git push
 
 ### Quitar las maquetas de la web
 
-Están publicadas temporalmente en https://paloma-ramos.angel-787.workers.dev/maquetas/ (con `noindex`; no salen en Google).
+Están publicadas temporalmente en https://palomaramos.es/maquetas/ (y en https://paloma-ramos.angel-787.workers.dev/maquetas/) (con `noindex`; no salen en Google).
 Para quitarlas **sin borrar los archivos**, añadir una línea `maquetas` a `.assetsignore` y subir:
 
 ```bash
@@ -79,9 +80,9 @@ Para borrarlas del todo: `git rm -r maquetas && git commit -m "Borrar maquetas" 
 | 1 | Crear el Worker `paloma-ramos` conectado al repo | ✅ Hecho |
 | 2 | Añadir `palomaramos.es` a Cloudflare (plan Free), con los registros copiados de OVH | ✅ Hecho. MX y SPF copiados y comprobados. |
 | 3 | En OVH → Dominios → palomaramos.es → **Servidores DNS** → "Utilizar mis propios DNS": `mitch.ns.cloudflare.com` y `mona.ns.cloudflare.com` | ✅ Aplicado el 2026-12-07 hacia las 14:00. OVH lo aceptó ("en proceso de activación"). ✅ **Publicado por Red.es el 07/12/2026 a las 16:12**: el registro `.es` ya muestra `mitch`/`mona` (la propagación a todos los servidores puede tardar unas horas más). El correo (MX) sigue bien. |
-| 4 | Cuando Cloudflare marque el dominio como **Active**: borrar en Cloudflare → DNS los 2 registros **A** (`palomaramos.es` y `www` → `213.186.33.5`) y el **CNAME `ftp`**. **No tocar** los MX ni los TXT. | ⏳ Pendiente |
-| 5 | Workers & Pages → `paloma-ramos` → Settings → **Domains & Routes** → Add → Custom domain: `palomaramos.es` y `www.palomaramos.es` | ⏳ Pendiente |
-| 6 | Comprobar que https://palomaramos.es y https://www.palomaramos.es muestran el logo con candado y que los MX siguen ahí | ⏳ Pendiente |
+| 4 | Cuando Cloudflare marque el dominio como **Active**: borrar en Cloudflare → DNS los 2 registros **A** (`palomaramos.es` y `www` → `213.186.33.5`) y el **CNAME `ftp`**. **No tocar** los MX ni los TXT. | ✅ Hecho el 07/12/2026. Quedan 3 MX + 3 TXT. |
+| 5 | Workers & Pages → `paloma-ramos` → Settings → **Domains & Routes** → Add → Custom domain: `palomaramos.es` y `www.palomaramos.es` | ✅ Hecho el 07/12/2026 (botón **Add Domain** en la pestaña Domains del Worker). |
+| 6 | Comprobar que https://palomaramos.es y https://www.palomaramos.es muestran el logo con candado y que los MX siguen ahí | ✅ Comprobado el 07/12/2026: HTTP 200 con certificado válido en los dos, MX intactos. |
 
 Comprobar si el cambio de servidores ya está en el registro `.es`:
 
