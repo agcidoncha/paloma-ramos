@@ -101,6 +101,8 @@ Si salen `mitch`/`mona` es que ya está. Comprobar el correo con `dig +short MX 
 - Panel privado `/admin` protegido con **Cloudflare Access** (código por email), para ver, confirmar, cancelar y marcar citas, y ver estadísticas: citas por mes, por servicio y clientes que repiten.
 - Aviso por email a Paloma en cada cita nueva.
 - **No pedir datos de salud** en el formulario (son categoría especial en el RGPD). Hará falta una página de privacidad.
+- Servicios: **entrenamiento personal presencial u online** (videollamada) y **masajes/quiromasaje presenciales**. Duraciones y horario reales aún por confirmar (las maquetas usan datos inventados).
+- **Prioridad: que se vea muy bien en el móvil** (clientas y Paloma lo usarán desde el teléfono).
 - Antes de empezar hay que preguntar: lista de servicios, duración de cada uno, horario y si se reserva un hueco directo o se envía una solicitud que Paloma confirma.
 
 ---

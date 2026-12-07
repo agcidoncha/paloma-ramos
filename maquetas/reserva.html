@@ -2,75 +2,102 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>Maqueta · Pedir cita · Paloma Ramos</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilo.css">
   <style>
-    .cabecera { display: flex; justify-content: center; padding: 1.5rem 1rem .5rem; }
-    .cabecera img { width: min(260px, 70vw); height: auto; }
-    main { max-width: 620px; margin: 0 auto; padding: 1rem 1rem 3rem; }
-    .intro { text-align: center; margin: .5rem 0 1.5rem; }
-    .intro h1 { font-size: 1.6rem; }
-    .intro p { color: var(--gris); margin: .4rem 0 0; }
+    body { padding-bottom: 110px; }               /* hueco para la barra fija de abajo */
+    .cabecera { display: flex; justify-content: center; padding: 1.25rem 1rem .25rem; }
+    .cabecera img { width: min(200px, 55vw); height: auto; }
+    main { max-width: 560px; margin: 0 auto; padding: .5rem 1rem 2rem; }
+    .intro { text-align: center; margin: .25rem 0 1.25rem; }
+    .intro h1 { font-size: 1.5rem; }
+    .intro p { color: var(--gris); margin: .35rem 0 0; font-size: .95rem; }
 
-    .paso { margin-bottom: 1.25rem; }
-    .paso h2 { font-size: 1rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
-    .num { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--naranja); color: #fff;
-           display: inline-grid; place-items: center; font-size: .85rem; }
+    .paso { margin-bottom: 1rem; padding: 1.1rem 1rem; }
+    .paso h2 { font-size: 1.05rem; display: flex; align-items: center; gap: .55rem; margin-bottom: .85rem; }
+    .num { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--naranja); color: #fff;
+           display: inline-grid; place-items: center; font-size: .85rem; flex: none; }
 
-    .servicios { display: grid; gap: .6rem; }
-    .servicio { display: flex; gap: .8rem; align-items: center; padding: .9rem 1rem;
-                border: 2px solid var(--linea); border-radius: 12px; cursor: pointer; background: #fff; }
-    .servicio input { accent-color: var(--naranja); width: 1.1rem; height: 1.1rem; }
-    .servicio .nombre { font-weight: 600; }
-    .servicio .detalle { color: var(--gris); font-size: .85rem; }
-    .servicio:has(input:checked) { border-color: var(--naranja); background: var(--naranja-claro); }
+    /* Paso 1: tipo de servicio */
+    .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .tipo { border: 2px solid var(--linea); border-radius: 14px; background: #fff; padding: 1rem .75rem;
+            text-align: center; cursor: pointer; font: inherit; min-height: 112px; }
+    .tipo .ico { font-size: 2rem; display: block; margin-bottom: .3rem; }
+    .tipo b { display: block; font-size: .98rem; }
+    .tipo small { color: var(--gris); font-size: .8rem; }
+    .tipo.sel { border-color: var(--naranja); background: var(--naranja-claro); }
 
-    .dias { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
-    .dia { text-align: center; padding: .55rem .2rem; border: 2px solid var(--linea); border-radius: 10px;
-           background: #fff; cursor: pointer; font: inherit; }
-    .dia small { display: block; color: var(--gris); font-size: .72rem; text-transform: uppercase; }
-    .dia b { font-size: 1.15rem; }
-    .dia.sel { border-color: var(--naranja); background: var(--naranja-claro); }
-    .dia.lleno { opacity: .4; cursor: not-allowed; }
+    .sub { margin-top: .9rem; }
+    .sub-titulo { font-size: .85rem; font-weight: 600; color: var(--gris); margin-bottom: .45rem; }
+    .chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .chip { border: 2px solid var(--linea); border-radius: 999px; background: #fff; font: inherit;
+            padding: .65rem 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; min-height: 46px; }
+    .chip.sel { border-color: var(--naranja); background: var(--naranja); color: #fff; font-weight: 600; }
+    .chip small { opacity: .8; }
+    .info-online { margin-top: .75rem; font-size: .85rem; background: #eef4fb; color: #1f4f91; border-radius: 10px; padding: .6rem .75rem; display: none; }
+    .info-online.ver { display: block; }
 
-    .horas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .8rem; }
-    .hora { padding: .55rem 0; border: 2px solid var(--linea); border-radius: 10px; background: #fff;
-            font: inherit; cursor: pointer; }
+    /* Paso 2: día y hora */
+    .dias { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .1rem .1rem .6rem;
+            margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .dias::-webkit-scrollbar { display: none; }
+    .dia { flex: 0 0 62px; scroll-snap-align: start; text-align: center; padding: .55rem .2rem; border: 2px solid var(--linea);
+           border-radius: 14px; background: #fff; cursor: pointer; font: inherit; }
+    .dia small { display: block; color: var(--gris); font-size: .7rem; text-transform: uppercase; }
+    .dia b { font-size: 1.25rem; display: block; }
+    .dia i { display: block; font-style: normal; font-size: .65rem; color: var(--gris); }
+    .dia.sel { border-color: var(--naranja); background: var(--naranja); color: #fff; }
+    .dia.sel small, .dia.sel i { color: #fff; }
+    .dia:disabled { opacity: .35; cursor: not-allowed; }
+
+    .franja { font-size: .8rem; color: var(--gris); font-weight: 600; margin: .6rem 0 .4rem; }
+    .horas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; }
+    .hora { min-height: 48px; border: 2px solid var(--linea); border-radius: 12px; background: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
     .hora.sel { border-color: var(--naranja); background: var(--naranja); color: #fff; font-weight: 600; }
-    .hora:disabled { text-decoration: line-through; color: #b5b5b5; cursor: not-allowed; }
-    .leyenda { font-size: .8rem; color: var(--gris); margin-top: .5rem; }
+    .hora:disabled { text-decoration: line-through; color: #bdbdbd; background: #f6f4f2; cursor: not-allowed; }
 
-    label.campo { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .75rem; }
+    /* Paso 3: datos */
+    label.campo { display: block; font-size: .88rem; font-weight: 600; margin-bottom: .8rem; }
     label.campo input, label.campo textarea {
-      display: block; width: 100%; margin-top: .3rem; padding: .7rem .8rem; font: inherit;
-      border: 1px solid var(--linea); border-radius: 10px; background: #fff; }
-    label.campo textarea { min-height: 70px; resize: vertical; }
-    .fila { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+      display: block; width: 100%; margin-top: .3rem; padding: .8rem .85rem; font: inherit; font-size: 16px; /* 16px evita el zoom en iPhone */
+      border: 1px solid var(--linea); border-radius: 12px; background: #fff; }
+    label.campo textarea { min-height: 76px; resize: vertical; }
     .nota { font-size: .78rem; color: var(--gris); font-weight: 400; }
+    .consent { display: flex; gap: .7rem; align-items: flex-start; font-size: .88rem; }
+    .consent input { width: 22px; height: 22px; flex: none; margin-top: .05rem; accent-color: var(--naranja); }
 
-    .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; margin: .5rem 0 1.25rem; }
-    .consent input { margin-top: .2rem; accent-color: var(--naranja); }
+    /* Barra fija inferior (móvil y escritorio) */
+    .barra-fija { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: rgba(255,255,255,.96);
+                  backdrop-filter: blur(8px); border-top: 1px solid var(--linea);
+                  padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); }
+    .barra-fija-in { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: .75rem; }
+    .barra-fija .txt { flex: 1; min-width: 0; font-size: .85rem; line-height: 1.3; }
+    .barra-fija .txt b { display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .barra-fija .txt span { color: var(--gris); }
+    .barra-fija .btn { flex: none; min-height: 50px; padding: .8rem 1.3rem; }
+    .barra-fija .btn:disabled { background: #d6d0cb; cursor: not-allowed; }
 
-    .resumen { background: var(--negro); color: #fff; border-radius: var(--radio); padding: 1rem 1.25rem;
-               display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .resumen small { color: #cfcfcf; display: block; }
-
-    .ok { display: none; text-align: center; padding: 2rem 1rem; }
-    .ok .check { width: 64px; height: 64px; border-radius: 50%; background: #dff3e4; color: #1d6b34;
-                 display: grid; place-items: center; font-size: 2rem; margin: 0 auto 1rem; }
-    body.enviado form { display: none; }
+    /* Pantalla de enviado */
+    .ok { display: none; text-align: center; padding: 2rem 1.25rem; }
+    .ok .check { width: 72px; height: 72px; border-radius: 50%; background: #dff3e4; color: #1d6b34;
+                 display: grid; place-items: center; font-size: 2.2rem; margin: 0 auto 1rem; }
+    .ok .detalle { background: var(--fondo); border-radius: 12px; padding: .9rem; margin: 1rem 0; text-align: left; font-size: .92rem; }
+    .ok .detalle div { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+    .ok .detalle span { color: var(--gris); }
+    body.enviado form, body.enviado .barra-fija, body.enviado .intro { display: none; }
     body.enviado .ok { display: block; }
+    body.enviado { padding-bottom: 0; }
 
-    @media (max-width: 480px) {
-      .fila { grid-template-columns: 1fr; }
-      .horas { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 600px) {
+      .dias { margin: 0; padding-left: .1rem; padding-right: .1rem; }
     }
   </style>
 </head>
 <body>
-  <div class="aviso-maqueta">MAQUETA de ejemplo · datos inventados · <a href="index.html">volver a las maquetas</a></div>
+  <div class="aviso-maqueta">MAQUETA · datos inventados · <a href="index.html">volver</a></div>
 
   <header class="cabecera">
     <img src="../logo/logo-entero.svg" alt="Paloma Ramos · Entrenamientos personales y quiromasaje">
@@ -79,90 +106,182 @@
   <main>
     <div class="intro">
       <h1>Pide tu cita</h1>
-      <p>Elige servicio, día y hora. Paloma te confirma por WhatsApp o email.</p>
+      <p>En 3 pasos. Paloma te la confirma enseguida.</p>
     </div>
 
-    <form onsubmit="event.preventDefault(); document.body.classList.add('enviado'); window.scrollTo(0,0);">
+    <form id="form">
+      <!-- PASO 1 -->
       <section class="paso tarjeta">
-        <h2><span class="num">1</span> ¿Qué necesitas?</h2>
-        <div class="servicios">
-          <label class="servicio">
-            <input type="radio" name="servicio" checked>
-            <div><div class="nombre">Entrenamiento personal</div><div class="detalle">60 min · en sala o a domicilio</div></div>
-          </label>
-          <label class="servicio">
-            <input type="radio" name="servicio">
-            <div><div class="nombre">Quiromasaje</div><div class="detalle">45 min · descontracturante o relajante</div></div>
-          </label>
-          <label class="servicio">
-            <input type="radio" name="servicio">
-            <div><div class="nombre">Primera valoración</div><div class="detalle">30 min · para conocernos y ver objetivos</div></div>
-          </label>
+        <h2><span class="num">1</span> ¿Qué te apetece?</h2>
+        <div class="tipos">
+          <button type="button" class="tipo sel" data-tipo="entreno">
+            <span class="ico">🏋️‍♀️</span><b>Entrenamiento personal</b><small>Presencial u online</small>
+          </button>
+          <button type="button" class="tipo" data-tipo="masaje">
+            <span class="ico">💆‍♀️</span><b>Masaje</b><small>Quiromasaje presencial</small>
+          </button>
+        </div>
+
+        <div class="sub" id="sub-entreno">
+          <div class="sub-titulo">¿Cómo lo prefieres?</div>
+          <div class="chips" data-grupo="modalidad">
+            <button type="button" class="chip sel" data-v="Presencial">📍 Presencial</button>
+            <button type="button" class="chip" data-v="Online">💻 Online</button>
+          </div>
+          <div class="sub-titulo" style="margin-top:.8rem">Duración</div>
+          <div class="chips" data-grupo="duracion">
+            <button type="button" class="chip" data-v="30 min">30 min</button>
+            <button type="button" class="chip sel" data-v="60 min">60 min</button>
+          </div>
+          <div class="info-online" id="info-online">💻 Por videollamada. Te enviaremos el enlace por email y WhatsApp antes de la sesión.</div>
+        </div>
+
+        <div class="sub" id="sub-masaje" hidden>
+          <div class="sub-titulo">Tipo de masaje</div>
+          <div class="chips" data-grupo="masaje">
+            <button type="button" class="chip sel" data-v="Descontracturante">Descontracturante</button>
+            <button type="button" class="chip" data-v="Deportivo">Deportivo</button>
+            <button type="button" class="chip" data-v="Relajante">Relajante</button>
+          </div>
+          <div class="sub-titulo" style="margin-top:.8rem">Duración</div>
+          <div class="chips" data-grupo="duracion-m">
+            <button type="button" class="chip" data-v="45 min">45 min</button>
+            <button type="button" class="chip sel" data-v="60 min">60 min</button>
+          </div>
         </div>
       </section>
 
+      <!-- PASO 2 -->
       <section class="paso tarjeta">
         <h2><span class="num">2</span> Día y hora</h2>
-        <div class="dias">
-          <button type="button" class="dia"><small>Lun</small><b>8</b></button>
-          <button type="button" class="dia sel"><small>Mar</small><b>9</b></button>
-          <button type="button" class="dia"><small>Mié</small><b>10</b></button>
-          <button type="button" class="dia lleno" disabled><small>Jue</small><b>11</b></button>
-          <button type="button" class="dia"><small>Vie</small><b>12</b></button>
-        </div>
-        <div class="horas">
-          <button type="button" class="hora" disabled>09:00</button>
-          <button type="button" class="hora">10:00</button>
-          <button type="button" class="hora sel">11:00</button>
-          <button type="button" class="hora" disabled>12:00</button>
-          <button type="button" class="hora">17:00</button>
-          <button type="button" class="hora">18:00</button>
-          <button type="button" class="hora" disabled>19:00</button>
-          <button type="button" class="hora">20:00</button>
-        </div>
-        <p class="leyenda">Las horas tachadas ya están cogidas. El jueves está completo.</p>
+        <div class="dias" id="dias"></div>
+        <div id="horas"></div>
       </section>
 
+      <!-- PASO 3 -->
       <section class="paso tarjeta">
         <h2><span class="num">3</span> Tus datos</h2>
-        <div class="fila">
-          <label class="campo">Nombre <input value="Marta López" required></label>
-          <label class="campo">Teléfono <input type="tel" value="600 123 456" required></label>
-        </div>
-        <label class="campo">Email <input type="email" value="marta@ejemplo.com"></label>
-        <label class="campo">Comentario <span class="nota">(opcional, sin datos de salud)</span>
-          <textarea placeholder="Por ejemplo: prefiero a domicilio"></textarea>
+        <label class="campo">Nombre <input id="nombre" autocomplete="name" placeholder="Tu nombre" value="Marta López"></label>
+        <label class="campo">Teléfono (WhatsApp) <input type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" value="600 123 456"></label>
+        <label class="campo">Email <input type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com" value="marta@ejemplo.com"></label>
+        <label class="campo">Algo que deba saber <span class="nota">(opcional · no pongas datos de salud)</span>
+          <textarea placeholder="Ej.: prefiero a domicilio, vengo con una amiga…"></textarea>
         </label>
         <label class="consent">
-          <input type="checkbox" required checked>
-          <span>Acepto que Paloma Ramos guarde mis datos para gestionar la cita. <a href="#">Política de privacidad</a></span>
+          <input type="checkbox" id="acepto" checked>
+          <span>Acepto que Paloma Ramos guarde mis datos solo para gestionar mis citas. <a href="#">Privacidad</a></span>
         </label>
-        <div class="resumen">
-          <div><small>Tu cita</small><b>Entrenamiento personal · mar 9 dic · 11:00</b></div>
-          <button class="btn" type="submit">Pedir cita</button>
-        </div>
       </section>
     </form>
 
     <div class="ok tarjeta">
       <div class="check">✓</div>
       <h2>¡Solicitud enviada!</h2>
-      <p>Entrenamiento personal · martes 9 de diciembre · 11:00</p>
-      <p style="color:var(--gris)">Paloma te confirmará la cita muy pronto. Te hemos enviado un email con los detalles.</p>
-      <p><a href="reserva.html">Volver</a></p>
+      <p style="color:var(--gris)">Paloma te confirmará la cita por WhatsApp o email muy pronto.</p>
+      <div class="detalle" id="detalle"></div>
+      <a class="btn btn-sec" href="reserva.html">Pedir otra cita</a>
     </div>
   </main>
 
+  <div class="barra-fija">
+    <div class="barra-fija-in">
+      <div class="txt"><b id="res-que">Entreno presencial · 60 min</b><span id="res-cuando">Elige día y hora</span></div>
+      <button class="btn" id="enviar" disabled>Pedir cita</button>
+    </div>
+  </div>
+
   <script>
-    // Solo para la maqueta: marcar día y hora al pulsar
-    document.querySelectorAll('.dias, .horas').forEach(grupo => {
-      grupo.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        if (!b || b.disabled) return;
-        grupo.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
-        b.classList.add('sel');
-      });
+    // ---- Solo para la maqueta: datos inventados ----
+    const estado = { tipo: 'entreno', modalidad: 'Presencial', duracion: '60 min', masaje: 'Descontracturante', duracionM: '60 min', dia: null, hora: null };
+    const DIAS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const hoy = new Date(2026, 11, 7); // lunes 7 dic 2026 (inventado)
+    const manana = ['09:00','10:00','11:00','12:00'];
+    const tarde  = ['17:00','18:00','19:00','20:00'];
+
+    // Pinta los próximos 12 días laborables (sábado solo mañana, domingo cerrado)
+    const diasEl = document.getElementById('dias');
+    for (let i = 0, n = 0; n < 12; i++) {
+      const d = new Date(hoy); d.setDate(hoy.getDate() + i);
+      if (d.getDay() === 0) continue;
+      const lleno = (d.getDate() === 10);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'dia'; b.disabled = lleno;
+      b.dataset.fecha = d.toISOString();
+      b.innerHTML = `<small>${DIAS[d.getDay()]}</small><b>${d.getDate()}</b><i>${lleno ? 'completo' : MESES[d.getMonth()]}</i>`;
+      diasEl.appendChild(b); n++;
+    }
+
+    function pintaHoras(fecha) {
+      const d = new Date(fecha);
+      const cont = document.getElementById('horas');
+      const ocupada = h => ((d.getDate() * 7 + parseInt(h)) % 3 === 0);   // huecos ocupados "aleatorios"
+      const bloque = (titulo, lista) => `<div class="franja">${titulo}</div><div class="horas">` +
+        lista.map(h => `<button type="button" class="hora" ${ocupada(h) ? 'disabled' : ''}>${h}</button>`).join('') + '</div>';
+      cont.innerHTML = bloque('☀️ Mañana', manana) + (d.getDay() === 6 ? '' : bloque('🌙 Tarde', tarde));
+    }
+
+    function resumen() {
+      const que = estado.tipo === 'entreno'
+        ? `Entreno ${estado.modalidad.toLowerCase()} · ${estado.duracion}`
+        : `Masaje ${estado.masaje.toLowerCase()} · ${estado.duracionM}`;
+      let cuando = 'Elige día y hora';
+      if (estado.dia) {
+        const d = new Date(estado.dia);
+        cuando = `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}` + (estado.hora ? ` · ${estado.hora}` : ' · elige hora');
+      }
+      document.getElementById('res-que').textContent = que;
+      document.getElementById('res-cuando').textContent = cuando;
+      document.getElementById('enviar').disabled = !(estado.dia && estado.hora);
+      return { que, cuando };
+    }
+
+    // Tipo de servicio
+    document.querySelectorAll('.tipo').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tipo').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); estado.tipo = b.dataset.tipo;
+      document.getElementById('sub-entreno').hidden = estado.tipo !== 'entreno';
+      document.getElementById('sub-masaje').hidden = estado.tipo !== 'masaje';
+      resumen();
+    }));
+
+    // Chips (modalidad, duración, tipo de masaje)
+    document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      g.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      const clave = { modalidad: 'modalidad', duracion: 'duracion', masaje: 'masaje', 'duracion-m': 'duracionM' }[g.dataset.grupo];
+      estado[clave] = b.dataset.v;
+      document.getElementById('info-online').classList.toggle('ver', estado.modalidad === 'Online');
+      resumen();
+    }));
+
+    // Día
+    diasEl.addEventListener('click', e => {
+      const b = e.target.closest('.dia'); if (!b || b.disabled) return;
+      diasEl.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      estado.dia = b.dataset.fecha; estado.hora = null; pintaHoras(estado.dia); resumen();
     });
+
+    // Hora
+    document.getElementById('horas').addEventListener('click', e => {
+      const b = e.target.closest('.hora'); if (!b || b.disabled) return;
+      document.querySelectorAll('.hora.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      estado.hora = b.textContent; resumen();
+    });
+
+    // Enviar
+    document.getElementById('enviar').addEventListener('click', () => {
+      if (!document.getElementById('acepto').checked) { alert('Marca la casilla de privacidad'); return; }
+      const r = resumen();
+      document.getElementById('detalle').innerHTML =
+        `<div><span>Servicio</span><b>${r.que}</b></div><div><span>Cuándo</span><b>${r.cuando}</b></div>` +
+        `<div><span>Nombre</span><b>${document.getElementById('nombre').value}</b></div>`;
+      document.body.classList.add('enviado'); window.scrollTo(0, 0);
+    });
+
+    // Arranca con el martes 8 seleccionado para que se vea cómo queda
+    diasEl.children[1].click();
+    resumen();
   </script>
 </body>
 </html>

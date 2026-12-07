@@ -2,255 +2,259 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>Maqueta · Panel de citas · Paloma Ramos</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilo.css">
   <style>
-    .barra { background: #fff; border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 2; }
+    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .barra { background: #fff; border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 4; }
     .barra-in { max-width: 980px; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .barra img { height: 30px; width: auto; }
-    .usuario { font-size: .85rem; color: var(--gris); display: flex; align-items: center; gap: .5rem; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--naranja); color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .barra img { height: 28px; width: auto; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--naranja); color: #fff; display: grid; place-items: center; font-weight: 700; }
 
-    .pestanas { max-width: 980px; margin: 0 auto; padding: 0 1rem; display: flex; gap: .25rem; overflow-x: auto; }
-    .pestana { border: 0; background: none; font: inherit; padding: .7rem 1rem; cursor: pointer; color: var(--gris);
-               border-bottom: 3px solid transparent; white-space: nowrap; }
-    .pestana.activa { color: var(--negro); font-weight: 600; border-bottom-color: var(--naranja); }
-    .contador { background: var(--naranja); color: #fff; border-radius: 999px; font-size: .7rem; padding: .05rem .45rem; margin-left: .3rem; }
+    /* Navegación: abajo en móvil (tipo app), arriba en escritorio */
+    .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--linea);
+           display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); }
+    .nav button { border: 0; background: none; font: inherit; font-size: .7rem; color: var(--gris); padding: .55rem 0 .6rem;
+                  display: flex; flex-direction: column; align-items: center; gap: .15rem; cursor: pointer; position: relative; min-height: 60px; }
+    .nav button .ico { font-size: 1.35rem; line-height: 1; filter: grayscale(1); opacity: .65; }
+    .nav button.activa { color: var(--naranja); font-weight: 700; }
+    .nav button.activa .ico { filter: none; opacity: 1; }
+    .nav .contador { position: absolute; top: 6px; left: calc(50% + 6px); background: var(--naranja); color: #fff; border-radius: 999px;
+                     font-size: .65rem; font-weight: 700; padding: .05rem .4rem; }
 
-    main { max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    main { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 2rem; }
     .vista { display: none; }
     .vista.activa { display: block; }
-    .titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .titulo h1 { font-size: 1.4rem; }
-    .titulo p { margin: 0; color: var(--gris); }
+    .titulo { margin-bottom: 1rem; }
+    .titulo h1 { font-size: 1.35rem; }
+    .titulo p { margin: .2rem 0 0; color: var(--gris); font-size: .9rem; }
 
-    .resumen-dia { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
-    .mini { padding: .9rem 1rem; }
-    .mini b { font-size: 1.6rem; display: block; }
-    .mini span { color: var(--gris); font-size: .85rem; }
+    .resumen-dia { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1rem; }
+    .mini { padding: .75rem .8rem; }
+    .mini b { font-size: 1.5rem; display: block; }
+    .mini span { color: var(--gris); font-size: .78rem; }
 
     .lista { display: grid; gap: .6rem; }
-    .cita { display: grid; grid-template-columns: 64px 1fr auto; gap: 1rem; align-items: center; padding: .9rem 1rem; }
-    .cita .hora { font-weight: 700; font-size: 1.1rem; }
-    .cita .hora small { display: block; font-weight: 400; color: var(--gris); font-size: .75rem; }
-    .cita .quien { font-weight: 600; }
-    .cita .que { color: var(--gris); font-size: .88rem; }
-    .cita .acciones { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .raya { border-left: 4px solid var(--naranja); }
-    .raya.q { border-left-color: var(--morado); }
-    .raya.v { border-left-color: var(--amarillo); }
-    .cita.cancelada { opacity: .55; }
+    .cita { padding: .9rem 1rem; display: grid; grid-template-columns: 58px 1fr; gap: .35rem .9rem; align-items: start; border-left: 5px solid var(--naranja); }
+    .cita.masaje { border-left-color: var(--morado); }
+    .cita .hora { font-weight: 800; font-size: 1.15rem; }
+    .cita .hora small { display: block; font-weight: 400; color: var(--gris); font-size: .72rem; }
+    .cita .quien { font-weight: 700; font-size: 1rem; }
+    .cita .que { color: var(--gris); font-size: .88rem; margin-top: .1rem; }
+    .cita .tags { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .45rem; }
+    .cita .acciones { grid-column: 1 / -1; display: flex; gap: .5rem; margin-top: .4rem; }
+    .cita .acciones .btn { flex: 1; min-height: 44px; }
+    .cita.cancelada { opacity: .5; }
+    .tag { font-size: .72rem; font-weight: 600; border-radius: 999px; padding: .2rem .55rem; background: var(--fondo); border: 1px solid var(--linea); }
+    .tag.online { background: #eef4fb; border-color: #cfe0f5; color: #1f4f91; }
 
-    .seccion { margin: 1.75rem 0 .75rem; font-size: 1rem; display: flex; align-items: center; gap: .5rem; }
+    /* Semana: selector de días + lista del día */
+    .dias-sem { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1rem 1rem; padding: 0 1rem .3rem; scrollbar-width: none; }
+    .dias-sem::-webkit-scrollbar { display: none; }
+    .dsem { flex: 0 0 58px; border: 2px solid var(--linea); border-radius: 14px; background: #fff; text-align: center; padding: .45rem 0; font: inherit; cursor: pointer; }
+    .dsem small { display: block; font-size: .68rem; color: var(--gris); text-transform: uppercase; }
+    .dsem b { font-size: 1.15rem; display: block; }
+    .dsem .puntos { display: flex; gap: 3px; justify-content: center; margin-top: 3px; min-height: 6px; }
+    .dsem .puntos i { width: 6px; height: 6px; border-radius: 50%; background: var(--naranja); }
+    .dsem .puntos i.m { background: var(--morado); }
+    .dsem.sel { border-color: var(--naranja); background: var(--naranja-claro); }
 
-    /* Semana */
-    .semana { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-    .col h3 { font-size: .8rem; text-transform: uppercase; color: var(--gris); text-align: center; margin-bottom: .4rem; }
-    .col h3 b { display: block; font-size: 1.2rem; color: var(--negro); }
-    .hueco { font-size: .78rem; border-radius: 8px; padding: .4rem .5rem; margin-bottom: .35rem; background: var(--naranja-claro); }
-    .hueco.q { background: var(--morado-claro); }
-    .hueco.v { background: #f5f3d6; }
-    .hueco b { display: block; }
-    .col.hoy h3 b { color: var(--naranja); }
-
-    /* Estadísticas */
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: 1rem; }
-    .kpi b { font-size: 1.9rem; display: block; }
-    .kpi span { color: var(--gris); font-size: .85rem; }
-    .kpi .sube { color: #1d6b34; font-size: .8rem; font-weight: 600; }
-    .graficos { display: grid; grid-template-columns: 3fr 2fr; gap: .75rem; }
-    .grafico h3, .clientes h3 { font-size: .95rem; margin-bottom: 1rem; }
-    .barras { display: flex; align-items: flex-end; gap: .6rem; height: 170px; padding-top: 1rem; }
-    .barra-mes { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .3rem; }
-    .pila { width: 100%; max-width: 42px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; }
+    /* Cómo vas */
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .75rem; }
+    .kpi { padding: .85rem .9rem; }
+    .kpi b { font-size: 1.7rem; display: block; }
+    .kpi span { color: var(--gris); font-size: .8rem; }
+    .kpi .sube { color: #1d6b34; font-size: .75rem; font-weight: 600; margin-top: .2rem; }
+    .bloque { margin-bottom: .75rem; }
+    .bloque h3 { font-size: .95rem; margin-bottom: .85rem; }
+    .barras { display: flex; align-items: flex-end; gap: .45rem; height: 150px; }
+    .barra-mes { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .25rem; }
+    .pila { width: 100%; max-width: 38px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; }
     .pila i { display: block; }
-    .pila .e { background: var(--naranja); }
-    .pila .q { background: var(--morado); }
-    .barra-mes small { color: var(--gris); font-size: .75rem; }
-    .barra-mes .tot { font-size: .75rem; font-weight: 600; }
-    .leyenda { display: flex; gap: 1rem; font-size: .8rem; color: var(--gris); margin-top: .75rem; }
-    .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
-    .reparto { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: .25rem 0 .5rem; }
-    .clientes ol { margin: 0; padding: 0; list-style: none; }
-    .clientes li { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid var(--linea); font-size: .9rem; }
-    .clientes li:last-child { border-bottom: 0; }
-    .clientes li span { color: var(--gris); }
+    .e { background: var(--naranja); } .o { background: var(--azul); } .m { background: var(--morado); }
+    .barra-mes small { color: var(--gris); font-size: .72rem; }
+    .barra-mes .tot { font-size: .72rem; font-weight: 700; }
+    .leyenda { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .78rem; color: var(--gris); margin-top: .7rem; }
+    .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
+    .reparto { display: flex; height: 16px; border-radius: 999px; overflow: hidden; }
+    .ranking { margin: 0; padding: 0; list-style: none; }
+    .ranking li { display: flex; justify-content: space-between; padding: .6rem 0; border-bottom: 1px solid var(--linea); font-size: .92rem; }
+    .ranking li:last-child { border-bottom: 0; }
+    .ranking span { color: var(--gris); }
 
-    @media (max-width: 720px) {
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-      .graficos { grid-template-columns: 1fr; }
-      .semana { grid-template-columns: 1fr; }
-      .col h3 { text-align: left; }
-      .col h3 b { display: inline; margin-left: .3rem; }
-      .cita { grid-template-columns: 56px 1fr; }
-      .cita .acciones { grid-column: 1 / -1; justify-content: flex-start; }
-      .usuario .txt { display: none; }
+    @media (min-width: 760px) {
+      body { padding-bottom: 0; }
+      .nav { position: sticky; top: 53px; bottom: auto; border-top: 0; border-bottom: 1px solid var(--linea);
+             display: flex; justify-content: center; gap: .5rem; padding: 0; }
+      .nav button { flex-direction: row; font-size: .92rem; min-height: 48px; padding: 0 1rem; gap: .45rem; border-bottom: 3px solid transparent; }
+      .nav button.activa { border-bottom-color: var(--naranja); }
+      .nav .contador { position: static; }
+      .cita { grid-template-columns: 70px 1fr auto; align-items: center; }
+      .cita .acciones { grid-column: auto; margin: 0; }
+      .cita .acciones .btn { flex: none; }
+      .kpis { grid-template-columns: repeat(4, 1fr); }
+      .dos { display: grid; grid-template-columns: 3fr 2fr; gap: .75rem; }
     }
   </style>
 </head>
 <body>
-  <div class="aviso-maqueta">MAQUETA de ejemplo · datos inventados · <a href="index.html">volver a las maquetas</a></div>
+  <div class="aviso-maqueta">MAQUETA · datos inventados · <a href="index.html">volver</a></div>
 
   <div class="barra">
     <div class="barra-in">
       <img src="../logo/logo-reducido.svg" alt="Paloma Ramos">
-      <div class="usuario"><span class="txt">Hola, Paloma</span><span class="avatar">P</span></div>
+      <span class="avatar">P</span>
     </div>
-    <nav class="pestanas">
-      <button class="pestana activa" data-v="hoy">Hoy</button>
-      <button class="pestana" data-v="semana">Semana</button>
-      <button class="pestana" data-v="pendientes">Por confirmar <span class="contador">2</span></button>
-      <button class="pestana" data-v="numeros">Cómo vas</button>
-    </nav>
   </div>
+
+  <nav class="nav">
+    <button class="activa" data-v="hoy"><span class="ico">📋</span>Hoy</button>
+    <button data-v="semana"><span class="ico">🗓️</span>Semana</button>
+    <button data-v="pendientes"><span class="ico">🔔</span>Nuevas<span class="contador">2</span></button>
+    <button data-v="numeros"><span class="ico">📈</span>Cómo vas</button>
+  </nav>
 
   <main>
     <!-- HOY -->
     <section class="vista activa" id="hoy">
-      <div class="titulo">
-        <h1>Martes 9 de diciembre</h1>
-        <p>4 citas hoy</p>
-      </div>
-
+      <div class="titulo"><h1>Martes 8 de diciembre</h1><p>Buenos días, Paloma 👋</p></div>
       <div class="resumen-dia">
-        <div class="tarjeta mini"><b>4</b><span>citas hoy</span></div>
+        <div class="tarjeta mini"><b>5</b><span>citas hoy</span></div>
         <div class="tarjeta mini"><b>1</b><span>hecha</span></div>
-        <div class="tarjeta mini"><b>2</b><span>por hacer</span></div>
+        <div class="tarjeta mini"><b>2</b><span>online</span></div>
       </div>
-
       <div class="lista">
-        <div class="tarjeta cita raya">
+        <div class="tarjeta cita">
           <div class="hora">09:00<small>60 min</small></div>
-          <div><div class="quien">Laura Gómez</div><div class="que">Entrenamiento personal · 612 345 678</div></div>
-          <div class="acciones"><span class="etiqueta e-hecha">Hecha</span></div>
+          <div><div class="quien">Laura Gómez</div><div class="que">Entrenamiento personal</div>
+            <div class="tags"><span class="tag">📍 Presencial</span><span class="etiqueta e-hecha">Hecha</span></div></div>
         </div>
-        <div class="tarjeta cita raya">
+        <div class="tarjeta cita">
           <div class="hora">11:00<small>60 min</small></div>
-          <div><div class="quien">Marta López</div><div class="que">Entrenamiento personal · 600 123 456 · <em>5.ª visita</em></div></div>
-          <div class="acciones"><span class="etiqueta e-confirmada">Confirmada</span><button class="btn btn-peq btn-sec">Marcar hecha</button></div>
+          <div><div class="quien">Marta López</div><div class="que">Entrenamiento personal · 5.ª visita</div>
+            <div class="tags"><span class="tag online">💻 Online</span><span class="etiqueta e-confirmada">Confirmada</span></div></div>
+          <div class="acciones"><a class="btn btn-peq" href="#">📹 Videollamada</a><button class="btn btn-peq btn-sec">Marcar hecha</button></div>
         </div>
-        <div class="tarjeta cita raya q">
-          <div class="hora">17:00<small>45 min</small></div>
-          <div><div class="quien">Carmen Ruiz</div><div class="que">Quiromasaje · 655 987 321</div></div>
-          <div class="acciones"><span class="etiqueta e-confirmada">Confirmada</span><button class="btn btn-peq btn-sec">Marcar hecha</button></div>
+        <div class="tarjeta cita masaje">
+          <div class="hora">13:00<small>60 min</small></div>
+          <div><div class="quien">Carmen Ruiz</div><div class="que">Masaje descontracturante</div>
+            <div class="tags"><span class="tag">📍 Presencial</span><span class="etiqueta e-confirmada">Confirmada</span></div></div>
+          <div class="acciones"><a class="btn btn-peq btn-sec" href="#">📞 Llamar</a><button class="btn btn-peq btn-sec">Marcar hecha</button></div>
         </div>
-        <div class="tarjeta cita raya q cancelada">
+        <div class="tarjeta cita">
+          <div class="hora">18:00<small>30 min</small></div>
+          <div><div class="quien">Pablo Díaz</div><div class="que">Entrenamiento personal</div>
+            <div class="tags"><span class="tag online">💻 Online</span><span class="etiqueta e-confirmada">Confirmada</span></div></div>
+          <div class="acciones"><a class="btn btn-peq" href="#">📹 Videollamada</a><button class="btn btn-peq btn-sec">Marcar hecha</button></div>
+        </div>
+        <div class="tarjeta cita masaje cancelada">
           <div class="hora">19:00<small>45 min</small></div>
-          <div><div class="quien">Ana Martín</div><div class="que">Quiromasaje · canceló por WhatsApp</div></div>
-          <div class="acciones"><span class="etiqueta e-cancelada">Cancelada</span></div>
+          <div><div class="quien">Ana Martín</div><div class="que">Masaje relajante · canceló por WhatsApp</div>
+            <div class="tags"><span class="tag">📍 Presencial</span><span class="etiqueta e-cancelada">Cancelada</span></div></div>
         </div>
       </div>
     </section>
 
     <!-- SEMANA -->
     <section class="vista" id="semana">
-      <div class="titulo">
-        <h1>Semana del 8 al 12 de diciembre</h1>
-        <p>14 citas</p>
-      </div>
-      <div class="semana">
-        <div class="col"><h3>Lun <b>8</b></h3>
-          <div class="hueco"><b>10:00</b>Laura · Entreno</div>
-          <div class="hueco q"><b>18:00</b>Sofía · Quiro</div>
-        </div>
-        <div class="col hoy"><h3>Mar <b>9</b></h3>
-          <div class="hueco"><b>09:00</b>Laura · Entreno</div>
-          <div class="hueco"><b>11:00</b>Marta · Entreno</div>
-          <div class="hueco q"><b>17:00</b>Carmen · Quiro</div>
-        </div>
-        <div class="col"><h3>Mié <b>10</b></h3>
-          <div class="hueco v"><b>10:00</b>Elena · Valoración</div>
-          <div class="hueco"><b>18:00</b>Pablo · Entreno</div>
-          <div class="hueco q"><b>20:00</b>Marta · Quiro</div>
-        </div>
-        <div class="col"><h3>Jue <b>11</b></h3>
-          <div class="hueco"><b>09:00</b>Laura · Entreno</div>
-          <div class="hueco"><b>11:00</b>Marta · Entreno</div>
-          <div class="hueco q"><b>17:00</b>Lucía · Quiro</div>
-          <div class="hueco q"><b>19:00</b>Ana · Quiro</div>
-        </div>
-        <div class="col"><h3>Vie <b>12</b></h3>
-          <div class="hueco"><b>10:00</b>Pablo · Entreno</div>
-          <div class="hueco q"><b>18:00</b>Carmen · Quiro</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- POR CONFIRMAR -->
-    <section class="vista" id="pendientes">
-      <div class="titulo">
-        <h1>Por confirmar</h1>
-        <p>Solicitudes nuevas desde la web</p>
+      <div class="titulo"><h1>Esta semana</h1><p>17 citas · 7 al 12 de diciembre</p></div>
+      <div class="dias-sem" id="dias-sem">
+        <button class="dsem"><small>Lun</small><b>7</b><span class="puntos"><i></i><i class="m"></i></span></button>
+        <button class="dsem sel"><small>Mar</small><b>8</b><span class="puntos"><i></i><i></i><i class="m"></i><i></i></span></button>
+        <button class="dsem"><small>Mié</small><b>9</b><span class="puntos"><i></i><i class="m"></i><i></i></span></button>
+        <button class="dsem"><small>Jue</small><b>10</b><span class="puntos"><i></i><i></i><i class="m"></i><i class="m"></i></span></button>
+        <button class="dsem"><small>Vie</small><b>11</b><span class="puntos"><i></i><i class="m"></i></span></button>
+        <button class="dsem"><small>Sáb</small><b>12</b><span class="puntos"><i class="m"></i><i></i></span></button>
       </div>
       <div class="lista">
-        <div class="tarjeta cita raya v">
-          <div class="hora">Mié 10<small>10:00</small></div>
-          <div><div class="quien">Elena Sanz <span class="etiqueta e-pendiente">Nueva clienta</span></div><div class="que">Primera valoración · 699 222 111 · elena@ejemplo.com<br>“Quiero empezar a entrenar después del verano”</div></div>
-          <div class="acciones"><button class="btn btn-peq">Confirmar</button><button class="btn btn-peq btn-sec">Rechazar</button></div>
+        <div class="tarjeta cita"><div class="hora">09:00<small>60 min</small></div><div><div class="quien">Laura Gómez</div><div class="que">Entrenamiento · 📍 Presencial</div></div></div>
+        <div class="tarjeta cita"><div class="hora">11:00<small>60 min</small></div><div><div class="quien">Marta López</div><div class="que">Entrenamiento · 💻 Online</div></div></div>
+        <div class="tarjeta cita masaje"><div class="hora">13:00<small>60 min</small></div><div><div class="quien">Carmen Ruiz</div><div class="que">Masaje · 📍 Presencial</div></div></div>
+        <div class="tarjeta cita"><div class="hora">18:00<small>30 min</small></div><div><div class="quien">Pablo Díaz</div><div class="que">Entrenamiento · 💻 Online</div></div></div>
+      </div>
+      <p style="color:var(--gris);font-size:.82rem;text-align:center;margin-top:1rem">Toca un día para ver sus citas · <span style="color:var(--naranja)">●</span> entreno <span style="color:var(--morado)">●</span> masaje</p>
+    </section>
+
+    <!-- NUEVAS -->
+    <section class="vista" id="pendientes">
+      <div class="titulo"><h1>Solicitudes nuevas</h1><p>Llegan desde la web. Confírmalas o recházalas.</p></div>
+      <div class="lista">
+        <div class="tarjeta cita">
+          <div class="hora">Mié 9<small>10:00</small></div>
+          <div><div class="quien">Elena Sanz</div><div class="que">Entrenamiento personal · 60 min</div>
+            <div class="tags"><span class="tag online">💻 Online</span><span class="etiqueta e-pendiente">Clienta nueva</span></div>
+            <div class="que" style="margin-top:.4rem">“Vivo fuera de Madrid, por eso online”</div></div>
+          <div class="acciones"><button class="btn btn-peq">✓ Confirmar</button><button class="btn btn-peq btn-sec">Rechazar</button></div>
         </div>
-        <div class="tarjeta cita raya q">
-          <div class="hora">Jue 11<small>17:00</small></div>
-          <div><div class="quien">Lucía Fernández</div><div class="que">Quiromasaje · 677 888 999 · 2.ª visita</div></div>
-          <div class="acciones"><button class="btn btn-peq">Confirmar</button><button class="btn btn-peq btn-sec">Rechazar</button></div>
+        <div class="tarjeta cita masaje">
+          <div class="hora">Jue 10<small>17:00</small></div>
+          <div><div class="quien">Lucía Fernández</div><div class="que">Masaje deportivo · 45 min · 2.ª visita</div>
+            <div class="tags"><span class="tag">📍 Presencial</span><span class="etiqueta e-pendiente">Por confirmar</span></div></div>
+          <div class="acciones"><button class="btn btn-peq">✓ Confirmar</button><button class="btn btn-peq btn-sec">Rechazar</button></div>
         </div>
       </div>
-      <p style="color:var(--gris);font-size:.85rem;margin-top:1rem">Al confirmar, a la clienta le llega un email con la cita. A Paloma le llega un aviso cada vez que entra una solicitud nueva.</p>
+      <p style="color:var(--gris);font-size:.82rem;margin-top:1rem">Al confirmar, a la clienta le llega un email (y si es online, el enlace de la videollamada).</p>
     </section>
 
     <!-- CÓMO VAS -->
     <section class="vista" id="numeros">
-      <div class="titulo">
-        <h1>Cómo vas · diciembre</h1>
-        <p>Datos hasta hoy</p>
-      </div>
-
+      <div class="titulo"><h1>Cómo vas · diciembre</h1><p>Datos hasta hoy</p></div>
       <div class="kpis">
-        <div class="tarjeta kpi"><b>34</b><span>citas este mes</span><div class="sube">▲ 6 más que noviembre</div></div>
-        <div class="tarjeta kpi"><b>20</b><span>entrenamientos</span></div>
-        <div class="tarjeta kpi"><b>14</b><span>quiromasajes</span></div>
-        <div class="tarjeta kpi"><b>3</b><span>cancelaciones</span></div>
+        <div class="tarjeta kpi"><b>38</b><span>citas este mes</span><div class="sube">▲ 6 más que noviembre</div></div>
+        <div class="tarjeta kpi"><b>12</b><span>clientas distintas</span><div class="sube">▲ 3 nuevas</div></div>
+        <div class="tarjeta kpi"><b>24</b><span>entrenamientos</span></div>
+        <div class="tarjeta kpi"><b>14</b><span>masajes</span></div>
       </div>
 
-      <div class="graficos">
-        <div class="tarjeta grafico">
+      <div class="dos">
+        <div class="tarjeta bloque">
           <h3>Citas por mes</h3>
           <div class="barras">
-            <div class="barra-mes"><span class="tot">19</span><div class="pila" style="height:56%"><i class="e" style="height:63%"></i><i class="q" style="height:37%"></i></div><small>Jul</small></div>
-            <div class="barra-mes"><span class="tot">12</span><div class="pila" style="height:35%"><i class="e" style="height:58%"></i><i class="q" style="height:42%"></i></div><small>Ago</small></div>
-            <div class="barra-mes"><span class="tot">24</span><div class="pila" style="height:71%"><i class="e" style="height:62%"></i><i class="q" style="height:38%"></i></div><small>Sep</small></div>
-            <div class="barra-mes"><span class="tot">27</span><div class="pila" style="height:79%"><i class="e" style="height:59%"></i><i class="q" style="height:41%"></i></div><small>Oct</small></div>
-            <div class="barra-mes"><span class="tot">28</span><div class="pila" style="height:82%"><i class="e" style="height:57%"></i><i class="q" style="height:43%"></i></div><small>Nov</small></div>
-            <div class="barra-mes"><span class="tot">34</span><div class="pila" style="height:100%"><i class="e" style="height:59%"></i><i class="q" style="height:41%"></i></div><small>Dic</small></div>
+            <div class="barra-mes"><span class="tot">19</span><div class="pila" style="height:50%"><i class="e" style="height:42%"></i><i class="o" style="height:21%"></i><i class="m" style="height:37%"></i></div><small>Jul</small></div>
+            <div class="barra-mes"><span class="tot">12</span><div class="pila" style="height:32%"><i class="e" style="height:33%"></i><i class="o" style="height:25%"></i><i class="m" style="height:42%"></i></div><small>Ago</small></div>
+            <div class="barra-mes"><span class="tot">26</span><div class="pila" style="height:68%"><i class="e" style="height:42%"></i><i class="o" style="height:23%"></i><i class="m" style="height:35%"></i></div><small>Sep</small></div>
+            <div class="barra-mes"><span class="tot">29</span><div class="pila" style="height:76%"><i class="e" style="height:41%"></i><i class="o" style="height:24%"></i><i class="m" style="height:35%"></i></div><small>Oct</small></div>
+            <div class="barra-mes"><span class="tot">32</span><div class="pila" style="height:84%"><i class="e" style="height:38%"></i><i class="o" style="height:25%"></i><i class="m" style="height:37%"></i></div><small>Nov</small></div>
+            <div class="barra-mes"><span class="tot">38</span><div class="pila" style="height:100%"><i class="e" style="height:37%"></i><i class="o" style="height:26%"></i><i class="m" style="height:37%"></i></div><small>Dic</small></div>
           </div>
-          <div class="leyenda"><span><i style="background:var(--naranja)"></i>Entrenamiento</span><span><i style="background:var(--morado)"></i>Quiromasaje</span></div>
+          <div class="leyenda"><span><i class="e"></i>Entreno presencial</span><span><i class="o"></i>Entreno online</span><span><i class="m"></i>Masaje</span></div>
         </div>
 
-        <div class="tarjeta clientes">
-          <h3>Clientas que más repiten</h3>
-          <ol>
-            <li>Marta López <span>5 citas</span></li>
-            <li>Laura Gómez <span>4 citas</span></li>
-            <li>Carmen Ruiz <span>3 citas</span></li>
-            <li>Pablo Díaz <span>3 citas</span></li>
-            <li>Lucía Fernández <span>2 citas</span></li>
-          </ol>
-          <h3 style="margin-top:1.25rem">Reparto del mes</h3>
-          <div class="reparto"><i style="width:59%;background:var(--naranja)"></i><i style="width:41%;background:var(--morado)"></i></div>
-          <div class="leyenda" style="margin-top:0"><span>Entreno 59 %</span><span>Quiro 41 %</span></div>
+        <div>
+          <div class="tarjeta bloque">
+            <h3>Presencial u online</h3>
+            <div class="reparto"><i class="e" style="width:74%"></i><i class="o" style="width:26%"></i></div>
+            <div class="leyenda"><span><i class="e"></i>Presencial 28</span><span><i class="o"></i>Online 10</span></div>
+          </div>
+          <div class="tarjeta bloque">
+            <h3>Clientas que más repiten</h3>
+            <ol class="ranking">
+              <li>Marta López <span>5 citas</span></li>
+              <li>Laura Gómez <span>4 citas</span></li>
+              <li>Carmen Ruiz <span>3 citas</span></li>
+              <li>Pablo Díaz <span>3 citas</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-    // Solo para la maqueta: cambiar de pestaña
-    document.querySelectorAll('.pestana').forEach(p => p.addEventListener('click', () => {
-      document.querySelectorAll('.pestana, .vista').forEach(x => x.classList.remove('activa'));
-      p.classList.add('activa');
-      document.getElementById(p.dataset.v).classList.add('activa');
+    // Solo para la maqueta: cambiar de pestaña y de día
+    document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.nav button, .vista').forEach(x => x.classList.remove('activa'));
+      b.classList.add('activa');
+      document.getElementById(b.dataset.v).classList.add('activa');
+      window.scrollTo(0, 0);
     }));
+    document.getElementById('dias-sem').addEventListener('click', e => {
+      const b = e.target.closest('.dsem'); if (!b) return;
+      document.querySelectorAll('.dsem').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+    });
   </script>
 </body>
 </html>
