@@ -16,7 +16,8 @@ Este documento resume todo lo hecho para poder seguir desde otra cuenta de Claud
 | `logo/logo-entero.svg` | Logo completo (zapatilla + "PALOMA RAMOS" + "Entrenamientos personales y quiromasaje"). Es el que se usa. |
 | `logo/logo-reducido.svg` | Solo el texto del logo, sin la zapatilla. Disponible para cabeceras, etc. |
 | `favicon.svg` | Icono de la pestaña (zapatilla en blanco y negro, sacado de la web antigua). |
-| `robots.txt` | Permite indexar todo. |
+| `robots.txt` | Permite indexar todo menos `/maquetas/`. |
+| `privado.md` | Datos privados (correo provisional de la app). **No se sube a git** (está en `.gitignore`) porque el repo es público: solo existe en este ordenador. |
 | `wrangler.jsonc` | Configuración de Cloudflare: publica la carpeta como web estática con el nombre `paloma-ramos`. |
 | `.assetsignore` | Archivos que **no** se publican en la web (`.git`, `README.md`, `CLAUDE.md`, `wrangler.jsonc`…). |
 | `maquetas/` | Maquetas del sistema de citas (publicadas en /maquetas/ con noindex): `index.html`, `reserva.html` (lo que ve la clienta), `panel.html` (panel de Paloma: Hoy, Semana, Por confirmar, Cómo vas). Datos inventados. |
@@ -91,6 +92,8 @@ dig +norec NS palomaramos.es @a.nic.es
 ```
 
 Si salen `mitch`/`mona` es que ya está. Comprobar el correo con `dig +short MX palomaramos.es`.
+
+**Lección de este dominio:** con `.es`, OVH marca el cambio como "Finalizada" enseguida, pero Red.es tardó ~2 h en publicarlo (14:09 → 16:12). Con `.com`/`.app` suele ser inmediato.
 
 **Aviso de la experiencia con Sonakay:** OVH a veces muestra un **error al cambiar los servidores aunque el cambio sí se aplica**. Antes de repetirlo, comprobar con `dig`.
 
